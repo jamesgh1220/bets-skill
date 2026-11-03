@@ -1,0 +1,84 @@
+{
+  "analysis_date_iso": "2026-11-03",
+  "match_dates_text": "3 de noviembre de 2026",
+  "information_cutoff": "2026-11-03T07:15:00-05:00",
+  "model_ia": "gemini3.8flash",
+  "engine_version": "v1.4",
+  "leagues_display": "UEFA Champions League",
+  "requested_range": "2026-11-03",
+  "universe_preamble": "Universo construido por intersección estricta de la UEFA Champions League (Jornada 4, Fase Liga) en la fecha 3 de noviembre de 2026:",
+  "universe_matches": [
+    "- **Champions League**: Shakhtar Donetsk vs Sporting CP (Stamford Bridge, Londres)",
+    "- **Champions League**: Galatasaray vs VfB Stuttgart (RAMS Park, Estambul)",
+    "- **Champions League**: FC Barcelona vs Aston Villa (Camp Nou, Barcelona)",
+    "- **Champions League**: Atlético de Madrid vs FC Bayern München (Riyadh Air Metropolitano, Madrid)",
+    "- **Champions League**: Manchester United vs AS Roma (Old Trafford, Mánchester)",
+    "- **Champions League**: Feyenoord vs Inter Milan (De Kuip, Róterdam)",
+    "- **Champions League**: FK Bodø/Glimt vs LOSC Lille (Aspmyra Stadion, Bodø)",
+    "- **Champions League**: Villarreal CF vs Paris Saint-Germain (Estadio de la Cerámica, Villarreal)",
+    "- **Champions League**: LASK Linz vs ŠK Slovan Bratislava (Raiffeisen Arena, Linz)"
+  ],
+  "picks_details": [
+    {
+      "match": "Villarreal CF vs Paris Saint-Germain",
+      "market": "over_2_5",
+      "min_odds": "1.38",
+      "conf": "Alta",
+      "incertidumbre": "+/- 3.8%",
+      "why": "PSG mantiene un volumen ofensivo extraordinario con xG > 2.20 en Champions League y transiciones verticales letales. Villarreal en La Cerámica propone partidos abiertos con bloques adelantados, promediando más de 4.8 corners a favor pero concediendo un xGA de 1.95 frente a ataques de élite europea.",
+      "risks": "Efectividad baja en definición inicial o repliegue táctico inesperado de PSG si obtiene ventaja temprana.",
+      "sources": "UEFA.com, Opta, The Odds API (Pinnacle/Betsson), Flashscore"
+    },
+    {
+      "match": "Galatasaray vs VfB Stuttgart",
+      "market": "over_2_5",
+      "min_odds": "1.46",
+      "conf": "Alta",
+      "incertidumbre": "+/- 4.1%",
+      "why": "Galatasaray en el RAMS Park impone un ritmo frenético con presión alta y transiciones directas (xG for 1.80, 5.8 corners a favor). Por su parte, el Stuttgart de Hoeneß no especula fuera de casa y genera un xG constante sobre 1.55, pero deja amplios espacios en transición defensiva.",
+      "risks": "Exceso de fricción física en el mediocampo o interrupciones por faltas que ralenticen el ritmo del partido.",
+      "sources": "UEFA.com, Sofascore, The Odds API (Pinnacle/Unibet)"
+    },
+    {
+      "match": "FK Bodø/Glimt vs LOSC Lille",
+      "market": "over_2_5",
+      "min_odds": "1.48",
+      "conf": "Media-Alta",
+      "incertidumbre": "+/- 4.4%",
+      "why": "Bodø/Glimt en el césped sintético del Aspmyra Stadion es uno de los equipos más agresivos y verticales de Europa, promediando 6.3 corners a favor y xG for 1.75 en torneos continentales. Lille cuenta con delanteros veloces para explotar la espalda de los centrales noruegos.",
+      "risks": "Clima ártico severo o viento extremo en Bodø que dificulte la precisión en los remates.",
+      "sources": "UEFA.com, Sofascore, Opta, The Odds API"
+    },
+    {
+      "match": "Feyenoord vs Inter Milan",
+      "market": "over_2_5",
+      "min_odds": "1.50",
+      "conf": "Media-Alta",
+      "incertidumbre": "+/- 4.2%",
+      "why": "Feyenoord en De Kuip es un conjunto con vocación netamente ofensiva que presiona alto y asume riesgos en salida. Inter Milan castiga con suma eficacia los espacios en contragolpe con Lautaro y Thuram (xG for 1.95, Elo 1905), garantizando llegadas claras en ambas áreas.",
+      "risks": "Inter controlando la posesión en bloque medio para enfriar el partido tras ponerse en ventaja.",
+      "sources": "Lega Serie A, Eredivisie stats, The Odds API (Pinnacle/Betsson)"
+    },
+    {
+      "match": "LASK Linz vs ŠK Slovan Bratislava",
+      "market": "over_2_5",
+      "min_odds": "1.52",
+      "conf": "Media-Alta",
+      "incertidumbre": "+/- 4.5%",
+      "why": "Slovan Bratislava es el equipo más goleado y vulnerable de la fase de liga, concediendo un xGA de 2.05 por partido. LASK en el Raiffeisen Arena saldrá volcado al ataque sabiendo que es su oportunidad directa de sumar tres puntos vitales para la clasificación.",
+      "risks": "Falta de contundencia o nerviosismo en la definición por parte de los delanteros austríacos.",
+      "sources": "UEFA.com, Flashscore, Tips.gg, The Odds API"
+    },
+    {
+      "match": "Shakhtar Donetsk vs Sporting CP",
+      "market": "over_2_5",
+      "min_odds": "1.58",
+      "conf": "Media-Alta",
+      "incertidumbre": "+/- 4.5%",
+      "why": "Sporting CP llega en un nivel superlativo de producción ofensiva (xG for 1.85, 6.2 corners) con Gyökeres como referencia demoledora. Shakhtar en campo neutral suele conceder ocasiones (xGA 1.65) pero tiene capacidad de réplica al contragolpe.",
+      "risks": "Shakhtar replegándose en bloque muy bajo con doble línea de cuatro para forzar el empate a cero.",
+      "sources": "UEFA.com, Opta, The Odds API (Pinnacle/Betsson)"
+    }
+  ],
+  "fallback_source": "Motor cuantitativo model-v1.4, The Odds API, UEFA.com, Sofascore, Flashscore, Opta"
+}
