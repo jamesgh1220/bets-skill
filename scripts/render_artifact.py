@@ -206,7 +206,7 @@ def render(results: dict, meta: dict) -> str:
     # Detalle de Picks
     lines.append("## Detalle de Picks")
     details_by_key = {(d["match"], d["market"]): d for d in meta.get("picks_details", [])}
-    fallback_source = meta.get("fallback_source", "Motor predictivo model-v1.2, odds cutoff del artefacto")
+    fallback_source = meta.get("fallback_source", f"Motor predictivo {meta.get('engine_version', 'model-v2.0')}, odds cutoff del artefacto")
     for i, s in enumerate(selected, 1):
         detail = details_by_key.get((s["match"], s["market"]), {})
         label = market_label(s["market"], s["home_team"], s["away_team"])

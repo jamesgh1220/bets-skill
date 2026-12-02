@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import json
 import argparse
 import sys
@@ -53,31 +55,61 @@ def _market_config_key(market_key: str) -> str:
     return "1x2"
 
 
-def _evaluate_market(market_key: str, odds: float, probabilities: dict, model_config: dict) -> dict:
-    prob = probabilities[market_key]
+def _compute_uncertainty(match_data: dict, model_config: dict) -> float:
+    """Compute dynamic uncertainty from base + contextual risk penalties."""
+    u_cfg = model_config.get("uncertainty", {})
+    uncertainty = float(u_cfg.get("base_uncertainty", 0.05))
+    sample_threshold = int(u_cfg.get("small_sample_threshold", 15))
+    if match_data.get("sample_matches", sample_threshold) < sample_threshold:
+        uncertainty += float(u_cfg.get("small_sample_penalty", 0.10))
+    if match_data.get("manager_changed", False):
+        uncertainty += float(u_cfg.get("manager_change_penalty", 0.08))
+    if match_data.get("high_congestion", False):
+        uncertainty += float(u_cfg.get("high_congestion_penalty", 0.05))
+    if match_data.get("is_cup_knockout", False) or match_data.get("is_cross_league", False):
+        uncertainty += float(u_cfg.get("cup_or_cross_league_penalty", 0.04))
+    return min(0.25, uncertainty)
+
+
+def _evaluate_market(market_key: str, odds: float, probabilities: dict, model_config: dict,
+                     match_data: dict | None = None) -> dict:
+    raw_prob = probabilities[market_key]
+    implied_prob = 1.0 / odds
+    blend_cfg = model_config.get("bayesian_blend", {})
+    if blend_cfg.get("enabled", False):
+        alpha = float(blend_cfg.get("model_weight", 0.35))
+        prob = alpha * raw_prob + (1.0 - alpha) * implied_prob
+    else:
+        prob = raw_prob
+
     push_prob = probabilities.get("X", 0.0) if market_key.startswith("dnb_") else 0.0
     fair_odds = ((1.0 - push_prob) / prob) if prob > 0 else 999.0
+    edge = prob - implied_prob
     ev = (prob * odds) + push_prob - 1.0
-    uncertainty = float(model_config.get("uncertainty", {}).get("base_uncertainty", 0.05))
+    uncertainty = _compute_uncertainty(match_data or {}, model_config)
     conservative_prob = max(0.0, prob - uncertainty)
     robust_ev = (conservative_prob * odds) + push_prob - 1.0
     b = odds - 1.0
-    kelly = ev / b if b > 0 else 0.0
+    # Fractional Kelly sobre robust_ev (nunca sobre EV bruto) con tope de seguridad 1.00u
+    kelly_robust = (robust_ev / b) if (b > 0 and robust_ev > 0) else 0.0
+    stake_units = min(1.00, max(0.0, round(kelly_robust * 0.50, 2)))
     config = model_config.get("markets", {}).get(_market_config_key(market_key), {})
     min_edge = float(config.get("min_edge", 0.03))
     return {
         "market": market_key,
         "odds": odds,
+        "raw_model_prob": round(raw_prob, 4),
         "model_prob": round(prob, 4),
         "push_prob": round(push_prob, 4),
         "conservative_prob": round(conservative_prob, 4),
-        "implied_prob": round(1.0 / odds, 4),
+        "implied_prob": round(implied_prob, 4),
         "fair_odds": round(fair_odds, 2),
-        "edge": round(ev * 100, 2),
+        "edge": round(edge * 100, 2),
         "ev_percent": round(ev * 100, 2),
         "robust_ev_percent": round(robust_ev * 100, 2),
-        "stake_recommended_units": max(0.0, round(kelly * 0.25, 2)),
-        "has_value": ev >= min_edge,
+        "uncertainty": round(uncertainty, 4),
+        "stake_recommended_units": stake_units,
+        "has_value": ev >= min_edge and edge > 0,
     }
 
 def load_model_config(config_path: str):
@@ -102,7 +134,8 @@ def run_ensemble(match_data: dict, model_config: dict):
     )
     
     # 2. Poisson puro
-    p_matrix = generate_poisson_matrix(lambda_h, lambda_a)
+    max_goals = int(model_config["components"]["poisson"]["parameters"].get("max_goals", 10))
+    p_matrix = generate_poisson_matrix(lambda_h, lambda_a, max_goals=max_goals)
     poisson_res = calculate_extended_markets(p_matrix)
     
     # 3. Dixon-Coles
@@ -183,7 +216,7 @@ def run_ensemble(match_data: dict, model_config: dict):
     
     for market_key, odds_val in odds.items():
         if market_key in ensemble_probs and odds_val > 1.0:
-            evaluations[market_key] = _evaluate_market(market_key, odds_val, ensemble_probs, model_config)
+            evaluations[market_key] = _evaluate_market(market_key, odds_val, ensemble_probs, model_config, match_data)
             
     return {
         "match": f"{match_data.get('home_team')} vs {match_data.get('away_team')}",
@@ -191,18 +224,36 @@ def run_ensemble(match_data: dict, model_config: dict):
         "evaluations": evaluations
     }
 
+def resolve_active_model_path(models_dir: str = "models") -> str:
+    """Return the path to the model JSON with status == 'active'."""
+    if os.path.isdir(models_dir):
+        candidates = sorted(
+            f for f in os.listdir(models_dir) if f.startswith("model-v") and f.endswith(".json")
+        )
+        for fname in reversed(candidates):
+            fpath = os.path.join(models_dir, fname)
+            try:
+                with open(fpath, "r", encoding="utf-8") as fh:
+                    if json.load(fh).get("status") == "active":
+                        return fpath
+            except (OSError, json.JSONDecodeError):
+                continue
+    return "models/model-v2.0.json"
+
+
 def main():
     parser = argparse.ArgumentParser(description="Motor Cuantitativo de Predicción de Fútbol")
     parser.add_argument("--input", required=True, help="Ruta al archivo JSON de datos del partido")
-    parser.add_argument("--config", default="models/model-v1.2.json", help="Ruta al archivo JSON de configuración del modelo")
+    parser.add_argument("--config", default=None, help="Ruta al archivo JSON de configuración del modelo (por defecto: modelo active)")
     parser.add_argument("--output", help="Ruta de salida JSON (opcional)")
-    
+
     args = parser.parse_args()
-    
+    config_path = args.config or resolve_active_model_path()
+
     with open(args.input, 'r', encoding='utf-8') as f:
         match_data = json.load(f)
-        
-    model_config = load_model_config(args.config)
+
+    model_config = load_model_config(config_path)
     
     results = run_ensemble(match_data, model_config)
     

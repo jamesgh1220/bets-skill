@@ -444,11 +444,12 @@ Ambos lados del mercado de goles (over y under) para las líneas 1.5, 2.5 y 3.5.
 - **Ajuste de stake por correlación:** Los picks pertenecen a partidos distintos; no se aplica reducción adicional por eventos dependientes.
 
 ## Tracking
+_Fuente: resultados vía websearch. Actualizado 2026-12-02._
 | Pick | Estado | Resultado | Profit/Loss |
 |---|---|---|---|
-| Pick 1 (Napoli vs AS Roma - over_2_5) | PENDIENTE | — | — |
-| Pick 2 (FSV Mainz 05 vs Werder Bremen - over_2_5) | PENDIENTE | — | — |
-| Pick 3 (Valencia vs Villarreal - over_2_5) | PENDIENTE | — | — |
-| Pick 4 (SC Paderborn vs Hamburger SV - over_2_5) | PENDIENTE | — | — |
-| Pick 5 (Chelsea vs Tottenham Hotspur - over_2_5) | PENDIENTE | — | — |
-| Pick 6 (Rayo Vallecano vs Elche CF - over_2_5) | PENDIENTE | — | — |
+| Pick 1 (Napoli vs AS Roma - over_2_5) | GANADA | 3 - 3 | +0.15u |
+| Pick 2 (FSV Mainz 05 vs Werder Bremen - over_2_5) | GANADA | 2 - 3 | +0.06u |
+| Pick 3 (Valencia vs Villarreal - over_2_5) | GANADA | 1 - 2 | +0.10u |
+| Pick 4 (SC Paderborn vs Hamburger SV - over_2_5) | PERDIDA | 1 - 0 | -0.11u |
+| Pick 5 (Chelsea vs Tottenham Hotspur - over_2_5) | PERDIDA | 0 - 2 | -0.09u |
+| Pick 6 (Rayo Vallecano vs Elche CF - over_2_5) | GANADA | 0 - 3 | +0.10u |

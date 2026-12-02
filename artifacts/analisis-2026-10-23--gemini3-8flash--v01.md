@@ -433,11 +433,12 @@ Ambos lados del mercado de goles (over y under) para las líneas 1.5, 2.5 y 3.5.
 - **Ajuste de stake por correlación:** Los picks pertenecen a partidos distintos; no se aplica reducción adicional por eventos dependientes.
 
 ## Tracking
+_Fuente: resultados vía websearch. Actualizado 2026-12-02._
 | Pick | Estado | Resultado | Profit/Loss |
 |---|---|---|---|
-| Pick 1 (VfB Stuttgart vs Borussia Mönchengladbach - over_2_5) | PENDIENTE | — | — |
-| Pick 2 (Go Ahead Eagles vs Telstar - over_2_5) | PENDIENTE | — | — |
-| Pick 3 (Ipswich Town vs Nottingham Forest - over_2_5) | PENDIENTE | — | — |
-| Pick 4 (Brest vs Nice - over_2_5) | PENDIENTE | — | — |
-| Pick 5 (Torino vs Monza - over_2_5) | PENDIENTE | — | — |
-| Pick 6 (Deportivo Alavés vs Málaga - over_2_5) | PENDIENTE | — | — |
+| Pick 1 (VfB Stuttgart vs Borussia Mönchengladbach - over_2_5) | GANADA | 2 - 3 | +0.04u |
+| Pick 2 (Go Ahead Eagles vs Telstar - over_2_5) | GANADA | 3 - 2 | +0.05u |
+| Pick 3 (Ipswich Town vs Nottingham Forest - over_2_5) | PERDIDA | 1 - 1 | -0.09u |
+| Pick 4 (Brest vs Nice - over_2_5) | GANADA | 1 - 2 | +0.07u |
+| Pick 5 (Torino vs Monza - over_2_5) | GANADA | 3 - 2 | +0.07u |
+| Pick 6 (Deportivo Alavés vs Málaga - over_2_5) | PERDIDA | 1 - 1 | -0.07u |

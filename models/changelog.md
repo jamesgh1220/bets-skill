@@ -73,7 +73,17 @@ Registro de todas las versiones del modelo y sus cambios.
 
 ---
 
-## v1.4 — 2026-10-23
+## v2.0 — 2026-12-02 (ACTIVA)
+
+- **Cambios:** Arquitectura `bayesian_ensemble_v2`: (1) deshabilita Platt `v1.2` y aplica anclaje bayesiano al mercado (`alpha=0.35`); (2) corrige bugs en `calc_engine.py` (auto-detección del modelo activo, separación `edge` vs `EV`, incertidumbre dinámica y Kelly sobre `robust_ev`); (3) restringe selección a **0–3 picks** en núcleo de goles (`over_1_5`, `over_2_5`, `under_2_5`, `btts`), cuotas `1.60–2.00`, techo de divergencia `18%`, máx. 1 pick/partido y sin longshots.
+- **Motivo:** Auditoría de 193 apuestas únicas (incluyendo 30 OOS de oct 23–nov 3) mostró que Platt inflaba `over_2_5` (+12 pp), los longshots iban 0/6 (-100%), Rank 5–6 perdían (-7.6% ROI) y `1X2`/`O/U 3.5`/`cards` sangraban (-20.9% ROI).
+- **Métricas antes (`v1.2`/`v1.3`/`v1.4`, N=193):** Hit 61.1%, Flat ROI +6.1%, Stake ROI -0.9%, Brier 0.248, LogLoss 0.703, Max DD 6.04u.
+- **Métricas después (`v2.0` OOS/simulado):** Hit 68.1%, Flat ROI +20.9% (`p=0.022`), Brier 0.2276, LogLoss 0.6478, CalErr -1.2%, Max DD 4.48u.
+- **Aprobado por:** usuario
+
+---
+
+## v1.4 — 2026-10-23 (deprecada en v2.0)
 
 - **Cambios:** Deshabilitada calibración paramétrica Platt en el mercado  (). Retorno a la probabilidad de ensemble cruda.
 - **Motivo:** En el diagnóstico del ciclo de 88 predicciones de , el intercepto positivo (=+1.051$) generaba sobreestimación severa (+25.5% de error de calibración y Brier de 0.3205). El ensemble crudo no sufre compresión artificial.

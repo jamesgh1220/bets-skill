@@ -349,11 +349,12 @@ Ambos lados del mercado de goles (over y under) para las líneas 1.5, 2.5 y 3.5.
 - **Ajuste de stake por correlación:** Los picks pertenecen a partidos distintos; no se aplica reducción adicional por eventos dependientes.
 
 ## Tracking
+_Fuente: resultados vía websearch. Actualizado 2026-12-02._
 | Pick | Estado | Resultado | Profit/Loss |
 |---|---|---|---|
-| Pick 1 (Liverpool vs Chelsea - over_2_5) | PENDIENTE | — | — |
-| Pick 2 (Manchester City vs Brighton - over_2_5) | PENDIENTE | — | — |
-| Pick 3 (Monza vs Napoli - over_2_5) | PENDIENTE | — | — |
-| Pick 4 (Venezia vs Inter Milan - over_2_5) | PENDIENTE | — | — |
-| Pick 5 (Bournemouth vs Aston Villa - over_2_5) | PENDIENTE | — | — |
-| Pick 6 (Fulham vs Crystal Palace - over_2_5) | PENDIENTE | — | — |
+| Pick 1 (Liverpool vs Chelsea - over_2_5) | PERDIDA | 1 - 1 | -0.10u |
+| Pick 2 (Manchester City vs Brighton - over_2_5) | GANADA | 2 - 2 | +0.04u |
+| Pick 3 (Monza vs Napoli - over_2_5) | GANADA | 1 - 4 | +0.08u |
+| Pick 4 (Venezia vs Inter Milan - over_2_5) | PERDIDA | 0 - 2 | -0.07u |
+| Pick 5 (Bournemouth vs Aston Villa - over_2_5) | GANADA | 3 - 0 | +0.06u |
+| Pick 6 (Fulham vs Crystal Palace - over_2_5) | PERDIDA | 0 - 1 | -0.09u |

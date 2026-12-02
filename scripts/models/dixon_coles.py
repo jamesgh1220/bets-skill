@@ -1,13 +1,13 @@
 def tau(x: int, y: int, lambda_h: float, mu_a: float, rho: float) -> float:
     """Factor de corrección de Dixon-Coles para marcadores bajos."""
     if x == 0 and y == 0:
-        return 1.0 - (lambda_h * mu_a * rho)
+        return max(0.0, 1.0 - (lambda_h * mu_a * rho))
     elif x == 1 and y == 0:
-        return 1.0 + (mu_a * rho)
+        return max(0.0, 1.0 + (mu_a * rho))
     elif x == 0 and y == 1:
-        return 1.0 + (lambda_h * rho)
+        return max(0.0, 1.0 + (lambda_h * rho))
     elif x == 1 and y == 1:
-        return 1.0 - rho
+        return max(0.0, 1.0 - rho)
     else:
         return 1.0
 

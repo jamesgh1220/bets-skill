@@ -262,11 +262,12 @@ Ambos lados del mercado de goles (over y under) para las líneas 1.5, 2.5 y 3.5.
 - **Ajuste de stake por correlación:** Los picks pertenecen a partidos distintos; no se aplica reducción adicional por eventos dependientes.
 
 ## Tracking
+_Fuente: resultados vía websearch. Actualizado 2026-12-02._
 | Pick | Estado | Resultado | Profit/Loss |
 |---|---|---|---|
-| Pick 1 (Liverpool vs Brighton - over_2_5) | PENDIENTE | — | — |
-| Pick 2 (AS Monaco vs LOSC Lille - over_2_5) | PENDIENTE | — | — |
-| Pick 3 (River Plate vs Racing Club - over_2_5) | PENDIENTE | — | — |
-| Pick 4 (Atletico Nacional vs Independiente Medellin - over_2_5) | PENDIENTE | — | — |
-| Pick 5 (Barcelona vs Real Madrid - over_2_5) | PENDIENTE | — | — |
-| Pick 6 (PSV Eindhoven vs Feyenoord - over_2_5) | PENDIENTE | — | — |
+| Pick 1 (Liverpool vs Brighton - over_2_5) | PERDIDA | 2 - 0 | -0.75u |
+| Pick 2 (AS Monaco vs LOSC Lille - over_2_5) | PERDIDA | 1 - 1 | -0.50u |
+| Pick 3 (River Plate vs Racing Club - over_2_5) | PERDIDA | 1 - 0 | -0.50u |
+| Pick 4 (Atletico Nacional vs Independiente Medellin - over_2_5) | GANADA | 2 - 1 | +0.52u |
+| Pick 5 (Barcelona vs Real Madrid - over_2_5) | GANADA | 1 - 2 | +0.25u |
+| Pick 6 (PSV Eindhoven vs Feyenoord - over_2_5) | PERDIDA | 1 - 1 | -0.50u |

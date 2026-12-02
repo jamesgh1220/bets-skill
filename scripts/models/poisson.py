@@ -6,14 +6,20 @@ def poisson_pmf(k: int, mu: float) -> float:
         return 1.0 if k == 0 else 0.0
     return (math.pow(mu, k) * math.exp(-mu)) / math.factorial(k)
 
-def generate_poisson_matrix(lambda_home: float, lambda_away: float, max_goals: int = 8):
-    """Genera matriz de probabilidades para marcadores de 0x0 a max_goals x max_goals."""
+def generate_poisson_matrix(lambda_home: float, lambda_away: float, max_goals: int = 10):
+    """Genera matriz de probabilidades normalizada para marcadores de 0x0 a max_goals x max_goals."""
     matrix = {}
+    total = 0.0
     for i in range(max_goals + 1):
         p_h = poisson_pmf(i, lambda_home)
         for j in range(max_goals + 1):
             p_a = poisson_pmf(j, lambda_away)
-            matrix[(i, j)] = p_h * p_a
+            p = p_h * p_a
+            matrix[(i, j)] = p
+            total += p
+    if total > 0:
+        for k in matrix:
+            matrix[k] /= total
     return matrix
 
 def calculate_1x2_over_btts(matrix):

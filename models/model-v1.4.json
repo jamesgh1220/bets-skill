@@ -2,7 +2,7 @@
   "version": "1.4",
   "created_at": "2026-10-23",
   "parent_version": "1.3",
-  "status": "active",
+  "status": "deprecated",
   "description": "Refinamiento de calibraci\u00f3n en l\u00edneas de goles: deshabilitada calibraci\u00f3n Platt sobre over_3_5 por sesgo severo de sobreconfianza (+25.5%). Retorno a probabilidad ensemble cruda para over_3_5, mejorando Brier de 0.3205 a 0.2592 y error de calibraci\u00f3n a +2.1%.",
   "model_type": "ensemble_with_count_markets",
   "components": {

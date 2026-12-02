@@ -7,7 +7,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from models.poisson import generate_poisson_matrix, calculate_1x2_over_btts
 from models.dixon_coles import apply_dixon_coles
-from calc_engine import run_ensemble, load_model_config
+from calc_engine import run_ensemble, load_model_config, resolve_active_model_path
 from selection import select_portfolio
 
 class TestCalcEngine(unittest.TestCase):
@@ -107,6 +107,28 @@ class TestCalcEngine(unittest.TestCase):
         self.assertEqual(sum(item["selection_profile"] == "excepcional" for item in selected), 1)
         self.assertEqual(selected[-1]["stake_recommended_units"], 0.25)
         self.assertEqual(len(excluded), 1)
+
+    def test_v2_active_model_and_selection_rules(self):
+        active_path = resolve_active_model_path("models")
+        self.assertTrue(active_path.endswith("model-v2.0.json"))
+        v2 = load_model_config(active_path)
+        self.sample_match["odds"]["over_2_5"] = 1.85
+        self.sample_match["is_cup_knockout"] = True
+        res = run_ensemble(self.sample_match, v2)
+        ev_o25 = res["evaluations"]["over_2_5"]
+        self.assertGreater(ev_o25["uncertainty"], 0.05)
+        self.assertNotEqual(ev_o25["edge"], ev_o25["ev_percent"])
+
+        candidates = [
+            {"match": "A vs B", "market": "over_2_5", "odds": 1.80, "model_prob": 0.64, "raw_model_prob": 0.68, "implied_prob": 0.555, "robust_ev_percent": 5.0, "ev_percent": 8.0, "stake_recommended_units": 0.30},
+            {"match": "A vs B", "market": "btts_yes", "odds": 1.85, "model_prob": 0.62, "raw_model_prob": 0.66, "implied_prob": 0.54, "robust_ev_percent": 4.0, "ev_percent": 7.0, "stake_recommended_units": 0.25},
+            {"match": "C vs D", "market": "1", "odds": 1.80, "model_prob": 0.65, "raw_model_prob": 0.68, "implied_prob": 0.555, "robust_ev_percent": 6.0, "ev_percent": 9.0, "stake_recommended_units": 0.30},
+            {"match": "E vs F", "market": "over_2_5", "odds": 1.80, "model_prob": 0.70, "raw_model_prob": 0.85, "implied_prob": 0.555, "robust_ev_percent": 10.0, "ev_percent": 14.0, "stake_recommended_units": 0.40},
+        ]
+        selected, excluded = select_portfolio(candidates, model_config=v2)
+        self.assertEqual(len(selected), 1)
+        self.assertEqual(selected[0]["match"], "A vs B")
+        self.assertEqual(len(excluded), 3)
 
 if __name__ == "__main__":
     unittest.main()

@@ -288,11 +288,12 @@ Ambos lados del mercado de goles (over y under) para las líneas 1.5, 2.5 y 3.5.
 - **Ajuste de stake por correlación:** Los picks pertenecen a partidos distintos; no se aplica reducción adicional por eventos dependientes.
 
 ## Tracking
+_Fuente: resultados vía websearch. Actualizado 2026-12-02._
 | Pick | Estado | Resultado | Profit/Loss |
 |---|---|---|---|
-| Pick 1 (Villarreal CF vs Paris Saint-Germain - over_2_5) | PENDIENTE | — | — |
-| Pick 2 (Galatasaray vs VfB Stuttgart - over_2_5) | PENDIENTE | — | — |
-| Pick 3 (FK Bodø/Glimt vs LOSC Lille - over_2_5) | PENDIENTE | — | — |
-| Pick 4 (Feyenoord vs Inter Milan - over_2_5) | PENDIENTE | — | — |
-| Pick 5 (LASK Linz vs ŠK Slovan Bratislava - over_2_5) | PENDIENTE | — | — |
-| Pick 6 (Shakhtar Donetsk vs Sporting CP - over_2_5) | PENDIENTE | — | — |
+| Pick 1 (Villarreal CF vs Paris Saint-Germain - over_2_5) | GANADA | 0 - 6 | +0.06u |
+| Pick 2 (Galatasaray vs VfB Stuttgart - over_2_5) | PERDIDA | 2 - 0 | -0.09u |
+| Pick 3 (FK Bodø/Glimt vs LOSC Lille - over_2_5) | PERDIDA | 0 - 0 | -0.08u |
+| Pick 4 (Feyenoord vs Inter Milan - over_2_5) | GANADA | 0 - 3 | +0.06u |
+| Pick 5 (LASK Linz vs ŠK Slovan Bratislava - over_2_5) | GANADA | 4 - 0 | +0.05u |
+| Pick 6 (Shakhtar Donetsk vs Sporting CP - over_2_5) | PERDIDA | 0 - 1 | -0.08u |

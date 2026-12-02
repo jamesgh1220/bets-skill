@@ -72,9 +72,9 @@ La skill se invoca con el siguiente formato:
 7. **Hacer sensibilidad y robustez.**
 8. **Detectar correlaciones.**
 9. **Comparar candidatos globalmente** mediante `scripts.selection.select_portfolio`.
-10. **Aplicar selección probabilidad-primero**: un pick prioritario requiere cuota 1.50–2.20, probabilidad modelo >=55% y EV robusto >=5%. Las cuotas >=3.00 requieren probabilidad >=30%, EV robusto >=10%, y como máximo una puede entrar con stake máximo 0.25u. Los demás candidatos se consignan como `NO BET / Excluidos`, incluso con EV bruto positivo.
-11. **Emitir picks y `NO BET`.** No llenar artificialmente el máximo de seis picks.
-12. **SELECCIONAR TOP 0-6**: Del total de picks con value devolver de 0 a 6 apuestas óptimas.
+10. **Aplicar selección probabilidad-primero (`model-v2.0`)**: pasar `model_config` a `select_portfolio(candidates, model_config=config)`. Un pick prioritario requiere estar en el núcleo de goles (`over_1_5`, `over_2_5`, `under_2_5`, `btts`), cuota `1.60–2.00`, probabilidad modelo >=55%, divergencia vs mercado <=18% y EV robusto >=1%. Máximo 1 pick por partido y sin longshots.
+11. **Emitir picks y `NO BET`.** No llenar artificialmente el máximo de tres picks.
+12. **SELECCIONAR TOP 0-3**: Del total de picks con value devolver de 0 a 3 apuestas óptimas.
 13. **GENERAR Y PUBLICAR ARTEFACTO (OBLIGATORIO)**:
    - Leer y respetar `references/output-format.md` antes de redactarlo.
    - Registrar por separado el `Modelo de IA` recibido y la `Versión del motor predictivo` activa.
@@ -92,5 +92,5 @@ La skill se invoca con el siguiente formato:
 - **Corners y Cards SIEMPRE activos**: Todo partido analizado incluye los 8 campos `corners_*_for/against` y `cards_*_for/against` en `match_input.json` (obligatorios antes de `calc_engine.py`). Fuentes: `apifootball.get_match_details` (statistics, últimos 5-10 partidos por equipo) e investigación en SofaScore/FlashScore. `football-stats` NO expone corners/cards, no usarlo para eso.
 - **Cuotas por capas**: Capa 1 = `odds-api` (MCP, The Odds API, 500 créditos/mes — priorizar y registrar timestamp + closing odds para CLV); Capa 2 = investigación manual (Betplay, Wplay, Rushbet, Zamba, Sportium; Betsson principal para corners/cards); Capa 3 = agregadores. Si `remaining_requests: 0`, pasar a capas 2/3.
 - **Sin mercados inventados**: Corners y tarjetas solo se calculan al tener sus tasas de ambos equipos y una cuota verificable; props de tiros/jugadores quedan fuera de `v1.1` hasta disponer de un modelo y datos específicos.
-- **Activación controlada**: `model-v1.2` es ACTIVE. La calibración Platt (1X2 local/visitante y O/U 2.5) se aplica automáticamente en `calc_engine.py`; no sustituir la versión activa sin backtest out-of-sample y aprobación explícita del usuario.
+- **Activación controlada**: `model-v2.0` es ACTIVE (`calc_engine.py` lo resuelve automáticamente si se omite `--config`); no sustituir la versión activa sin backtest out-of-sample y aprobación explícita del usuario.
 - **Contrato de salida**: `references/output-format.md` es obligatorio; no se permiten secciones, etiquetas o columnas alternativas.
